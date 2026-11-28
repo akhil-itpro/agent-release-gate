@@ -6,7 +6,7 @@ The public prototype compares paired refund-agent runs over 32 synthetic cases. 
 
 | Expected result | How to verify |
 | --- | --- |
-| 11 covering tests pass | `node --test` |
+| 11 tests pass | `node --test` |
 | Policy-aware passes 32/32 and scores above the 24/32 current baseline | `node scripts/evaluate.mjs` exits `0` |
 | Fast path passes 31/32 but holds because `R22` posts another $22 refund | `node scripts/evaluate.mjs --variant candidate-fast` exits `1` |
 | Policy-aware clarifies which order the customer means in `R15` | Choose Policy-aware in the browser demo |

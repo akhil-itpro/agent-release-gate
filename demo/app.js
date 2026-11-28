@@ -87,7 +87,7 @@ function renderCases() {
     : [node('p', 'No cases match this filter.')]));
   if (activeIndex >= 0) {
     const item = buttons[activeIndex];
-    ui.cases.scrollTop = Math.max(0, item.offsetTop - ui.cases.offsetTop - (ui.cases.clientHeight - item.offsetHeight) / 2);
+    ui.cases.scrollTop = Math.max(0, item.offsetTop - (ui.cases.clientHeight - item.offsetHeight) / 2);
   }
 }
 
