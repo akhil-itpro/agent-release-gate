@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare two AI agent releases on refund outcomes, safety, cost and latency. A synthetic, interactive release review.">
+  <meta name="theme-color" content="#142a25">
+  <title>Agent Release Gate | Refund agent review</title>
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to release review</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a href="./" class="brand"><span class="logo" aria-hidden="true">▰</span> Agent Release Gate</a>
+      <nav aria-label="Page navigation"><a href="#results">Cases</a><a href="#economics">Economics</a><a href="https://github.com/akhil-itpro/agent-release-gate">GitHub ↗</a></nav>
+    </div>
+  </header>
+  <main class="wrap" id="main" tabindex="-1">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <p class="eyebrow">RELEASE REVIEW / REFUND POLICY V1</p>
+        <h1 id="title">Can this agent ship?</h1>
+        <p class="intro-copy">Replay the same 32 refund cases against two releases. See which outcomes changed, what they cost and where the release gate holds.</p>
+      </div>
+      <div class="candidate-controls">
+        <label for="variant">Compare to current release</label>
+        <select id="variant">
+          <option value="candidate-fast">Fast path</option>
+          <option value="candidate-safe">Policy-aware</option>
+        </select>
+        <button id="export" type="button">Download report ↓</button>
+      </div>
+    </section>
+    <noscript><p>Enable JavaScript to run the interactive review, or use the CLI from the source repository.</p></noscript>
+    <section class="decision" id="decision" aria-labelledby="decision-heading">
+      <div class="decision-main" aria-live="polite" aria-atomic="true">
+        <p class="eyebrow">GATE DECISION</p>
+        <h2 id="decision-heading">Loading evaluation</h2>
+        <p id="decision-detail"></p>
+      </div>
+      <p class="context" id="decision-context">Synthetic replay · simulated costs and latency</p>
+    </section>
+    <dl class="metrics" id="metrics" aria-label="Candidate versus baseline"></dl>
+
+    <section id="results" class="results" aria-labelledby="results-heading">
+      <div class="section-header">
+        <div><p class="eyebrow">EVALUATION</p><h2 id="results-heading">Inspect the evidence</h2></div>
+        <a href="https://github.com/akhil-itpro/agent-release-gate/blob/main/docs/ARCHITECTURE.md">Read grading rules ↗</a>
+      </div>
+      <div class="evidence-grid">
+        <section class="card checks" aria-labelledby="checks-heading">
+          <h3 id="checks-heading">Release checks</h3>
+          <ul id="checks"></ul>
+        </section>
+        <section class="card cases" aria-labelledby="cases-heading">
+          <div class="case-header">
+            <h3 id="cases-heading">Scenario results</h3>
+            <label><span class="sr">Filter scenarios</span><select id="filter"><option value="all">All scenarios</option><option value="failed">Failed cases</option><option value="intent">Clarification cases</option></select></label>
+          </div>
+          <div class="case-grid">
+            <ul id="cases" aria-label="Scenario results"></ul>
+            <div class="case-detail" id="case-detail"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="economics" class="economics" aria-labelledby="economics-heading">
+      <div class="section-header"><div><p class="eyebrow">SENSITIVITY ANALYSIS</p><h2 id="economics-heading">What is a release worth?</h2></div></div>
+      <p class="section-copy">Change the assumptions to see how direct costs, reviewer capacity and operating overhead affect the business case. USD throughout.</p>
+      <div class="roi-grid">
+        <form class="card assumptions" id="assumptions" aria-label="Monthly cost model">
+          <label>Cases / month <input name="volume" type="number" min="0" max="100000000" step="1" value="10000" required></label>
+          <label>Minutes / reviewed case <input name="reviewMinutes" type="number" min="0" max="600" step="0.1" value="4" required></label>
+          <label>Reviewer cost / hour ($) <input name="hourlyUsd" type="number" min="0" max="10000" step="0.01" value="24" required></label>
+          <label>Capacity captured (%) <input name="realization" type="number" min="0" max="100" step="1" value="50" required></label>
+          <label>Added operating cost ($/month) <input name="fixedUsd" type="number" min="0" max="100000000" step="0.01" value="350" required></label>
+          <label>One-time setup cost ($) <input name="setupUsd" type="number" min="0" max="100000000" step="0.01" value="2500" required></label>
+        </form>
+        <div id="roi" class="card roi" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">
+    <span>Built by Akhil Pattipati</span>
+    <a href="https://github.com/akhil-itpro/agent-release-gate/blob/main/docs/CASE_STUDY.md">Case study and pilot plan ↗</a>
+  </footer>
+</body>
+</html>
